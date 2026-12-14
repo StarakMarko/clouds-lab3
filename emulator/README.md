@@ -18,6 +18,7 @@
 | `TEMPERATURE_INTERVAL_MS`, `HUMIDITY_INTERVAL_MS`, `ILLUMINANCE_INTERVAL_MS` | інтервал між надсиланнями, 20–100 мс |
 | `UPLOAD_URL` | адреса видачі підписаних URL; якщо порожня, камера вимкнена |
 | `CAMERA_INTERVAL_MS` | інтервал між знімками, 10000–30000 мс |
+| `DURATION_MIN` | тривалість роботи, 5–10 хв; після неї емулятор зупиняється |
 
 ## Запуск локально (Node.js 22)
 
@@ -37,7 +38,7 @@ node --env-file=.env receiver.js
 node --env-file=.env index.js
 ```
 
-Зупинка — `Ctrl+C`.
+Емулятор зупиняється сам через `DURATION_MIN` хвилин або раніше — `Ctrl+C`.
 
 ## Запуск у Docker
 

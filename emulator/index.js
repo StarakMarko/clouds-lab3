@@ -4,6 +4,7 @@ const url = process.env.INGEST_URL;
 const uploadUrl = process.env.UPLOAD_URL;
 const apiKey = process.env.API_KEY;
 const cameraInterval = Number(process.env.CAMERA_INTERVAL_MS);
+const duration = Number(process.env.DURATION_MIN);
 
 if (!url || !apiKey) {
   console.error('Потрібні змінні INGEST_URL і API_KEY');
@@ -51,6 +52,11 @@ for (const sensor of sensors) {
 
 if (uploadUrl && !(cameraInterval >= 10000 && cameraInterval <= 30000)) {
   console.error(`${camera.id}: інтервал має бути від 10000 до 30000 мс`);
+  process.exit(1);
+}
+
+if (!(duration >= 5 && duration <= 10)) {
+  console.error('DURATION_MIN має бути від 5 до 10');
   process.exit(1);
 }
 
@@ -147,3 +153,8 @@ if (uploadUrl) {
 setInterval(() => {
   console.log(`${new Date().toISOString()} надіслано=${sent} помилок=${errors}`);
 }, 5000);
+
+setTimeout(() => {
+  console.log(`${new Date().toISOString()} завершено: надіслано=${sent} помилок=${errors}`);
+  process.exit(0);
+}, duration * 60000);
